@@ -1,3 +1,27 @@
+# Superpowers with plan evidence
+
+**Did the change actually touch the line the agent cited?** This independent fork of [obra/superpowers](https://github.com/obra/superpowers) adds a local Git checker to the [verification-before-completion](skills/verification-before-completion/) workflow.
+
+[Download the checker and tests](https://github.com/abdallah-mosulhy/superpowers-evidence/releases/download/evidence-v1.0.0/superpowers-evidence.zip) · [Usage and CI](skills/verification-before-completion/PLAN-EVIDENCE.md) · [العربية](skills/verification-before-completion/PLAN-EVIDENCE.ar.md)
+
+Run the demo from this checkout with Python 3.10+ and Git 2.45+. No agent, account or package install is needed.
+
+```sh
+python skills/verification-before-completion/plan_evidence.py demo
+```
+
+| A worker claims | What the demo actually finds |
+| --- | --- |
+| The heading changed | Line 1 changed |
+| The cards were reordered | **Gap** · Line 2 stayed the same |
+| The existing profile entry was kept | Line 2 exists outside the edit |
+
+The checker extracts numbered plan tasks or checkboxes, pins both Git commits and verifies every cited location. It reports gaps in Markdown or JSON, including changed plans and stale evidence. A valid location still needs a meaningful test. Verification notes are supplied by the reviewer.
+
+This fork adds the checker, 26 tests and bilingual guides. The original plugin remains unchanged. Use the download above or this checkout for the added tool. The installation instructions below describe the upstream project. Original work © 2025 Jesse Vincent, fork additions © 2026 Abdallah Mosulhy, under [MIT](LICENSE).
+
+---
+
 # Superpowers
 
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
